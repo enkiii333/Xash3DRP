@@ -1,0 +1,10 @@
+node_modules/
+server/hlds/
+/server/server.log
+*.bsp
+*.wad
+*.pk3
+*.so
+*.dll
+*.zip
+*.tar.gz

@@ -1,0 +1,10 @@
+{
+  "name": "specialists-admin",
+  "private": true,
+  "type": "module",
+  "description": "Admin console service: a read-only view of the fleet, over RCON.",
+  "scripts": {
+    "start": "node service.mjs",
+    "adminctl": "node adminctl.mjs"
+  }
+}

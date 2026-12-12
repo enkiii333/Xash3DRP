@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <meta name="theme-color" content="#010a04" />
+    <meta
+      name="description"
+      content="Xash3DRP is a browser-based Xash3D client for The Specialists 3.0, with HarbuRP and custom Downtown assets."
+    />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Xash3DRP" />
+    <meta property="og:title" content="Xash3DRP — Downtown Roleplay" />
+    <meta
+      property="og:description"
+      content="Join The Specialists 3.0 with HarbuRP through the browser WebSocket bridge."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!--
+      Anton for display, Space Grotesk for body, JetBrains Mono for the
+      technical readouts. This is the SHELL only — the game keeps TS's
+      own bitmap fonts, which we do not ship and do not restyle.
+
+      Barlow Condensed and Inter are the BUY PANEL's fonts: the
+      redesign's headings are Barlow Condensed (letter-spaced) and its
+      UI text is Inter. The design's own instruction is to keep the
+      layout and swap the fonts if they cannot be loaded, so the
+      panel's fallbacks are the system fonts and nothing depends on
+      these two arriving.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      The engine overwrites this once it boots. `services/brand.ts` keeps
+      the Xash3DRP page title in place.
+    -->
+    <title>Xash3DRP — Downtown Roleplay</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

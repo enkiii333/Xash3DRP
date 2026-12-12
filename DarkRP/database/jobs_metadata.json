@@ -1,0 +1,134 @@
+[
+  {
+    "id": 0,
+    "name": "Citizen",
+    "description": "The Citizen is the most basic level of society you can hold besides being a hobo.",
+    "salary": 45,
+    "model": "models/player/gordon/gordon.mdl",
+    "access": "",
+    "mafia": false,
+    "loadout": [],
+    "items": []
+  },
+  {
+    "id": 2,
+    "name": "Civil Protection",
+    "description": "The protector of every citizen that lives in the city. You have the power to arrest criminals and protect innocents.",
+    "salary": 65,
+    "model": "models/player/Ray-Nohelm/Ray-Nohelm.mdl",
+    "access": "c",
+    "mafia": false,
+    "loadout": [
+      {
+        "weapon_id": 9,
+        "ammo": 60,
+        "flags": 4
+      },
+      {
+        "weapon_id": 34,
+        "ammo": 1,
+        "flags": 0
+      }
+    ],
+    "items": []
+  },
+  {
+    "id": 11,
+    "name": "Civil Protection Chief",
+    "description": "The Chief is the leader of the Civil Protection unit. Coordinate the team to enforce the law in the city.",
+    "salary": 75,
+    "model": "models/player/Ray-Nohelm/Ray-Nohelm.mdl",
+    "access": "ac",
+    "mafia": false,
+    "loadout": [
+      {
+        "weapon_id": 14,
+        "ammo": 80,
+        "flags": 6
+      },
+      {
+        "weapon_id": 17,
+        "ammo": 90,
+        "flags": 4
+      },
+      {
+        "weapon_id": 34,
+        "ammo": 1,
+        "flags": 0
+      }
+    ],
+    "items": []
+  },
+  {
+    "id": 30,
+    "name": "Mob Boss",
+    "description": "The Mob Boss is the boss of the criminals in the city. With his power he coordinates the gangsters efficiently.",
+    "salary": 60,
+    "model": "models/player/NikolaiV/NikolaiV.mdl",
+    "access": "b",
+    "mafia": true,
+    "loadout": [
+      {
+        "weapon_id": 15,
+        "ammo": 42,
+        "flags": 0
+      }
+    ],
+    "items": []
+  },
+  {
+    "id": 34,
+    "name": "Gangster",
+    "description": "The lowest person of crime. A gangster generally works for the Mob Boss who runs the crime family.",
+    "salary": 45,
+    "model": "models/player/NikolaiV/NikolaiV.mdl",
+    "access": "b",
+    "mafia": true,
+    "loadout": [],
+    "items": []
+  },
+  {
+    "id": 42,
+    "name": "Medic",
+    "description": "With your medical knowledge you work to restore players to full health.",
+    "salary": 45,
+    "model": "models/player/RepuTenguR/RepuTenguR.mdl",
+    "access": "m",
+    "mafia": false,
+    "loadout": [],
+    "items": []
+  },
+  {
+    "id": 272,
+    "name": "Hobo",
+    "description": "The lowest member of society. Everybody laughs at you.",
+    "salary": 0,
+    "model": "models/player/ChineseWorker/ChineseWorker.mdl",
+    "access": "e",
+    "mafia": false,
+    "loadout": [],
+    "items": []
+  },
+  {
+    "id": 273,
+    "name": "Gun Dealer",
+    "description": "A Gun Dealer is the only person who can sell guns to other people.",
+    "salary": 45,
+    "model": "models/player/Kilo/Kilo.mdl",
+    "access": "e",
+    "mafia": false,
+    "loadout": [],
+    "items": []
+  },
+  {
+    "id": 280,
+    "name": "Mayor",
+    "description": "The Mayor of the city creates laws to govern the city.",
+    "salary": 85,
+    "model": "models/player/castor/castor.mdl",
+    "access": "a",
+    "mafia": false,
+    "loadout": [],
+    "items": []
+  }
+]

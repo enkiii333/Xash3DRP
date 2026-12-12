@@ -1,0 +1,274 @@
+/**
+ * Xash3DRP — the shell theme.
+ *
+ * GREEN SHELL, AMBER GAME.
+ *
+ * The site chrome — landing page, boot screen, disconnect panel — is a
+ * phosphor-green operator terminal. The GAME keeps TS's own amber,
+ * because TS's HUD, scoreboard and menus are amber in the original, and
+ * that amber is the nostalgia. A player sees a green terminal with an
+ * amber match playing inside it, and the seam reads as intentional.
+ *
+ * ONE EXCEPTION: the options overlay (the ESC menu) is amber too. It
+ * used to be green shell, and that was wrong — it opens INSIDE the
+ * match, over the game's own amber HUD, so a green menu in the middle
+ * of an amber game read as two systems fighting rather than one system.
+ * Its palette is scoped to the component (`--opts-*` in
+ * `XashOptionsOverlay.vue`), so every other surface keeps the shell's
+ * green untouched and nothing here has to change with it.
+ *
+ * The shell speaks in three colours and nothing else:
+ *
+ *   --ts-signal  phosphor green   nominal, live, active, "this works"
+ *   --ts-warn    amber            warning, degraded, "not answering"
+ *   --ts-error   red              error, "this failed"
+ *
+ * ⚠️ THE SIGNAL RULE. `--ts-signal` is the accent, and it is used by the
+ * primary CTA, the progress ring, the live dot, the active tab underline
+ * and the reticle. It MUST NOT be used for an error surface: an error in
+ * green is a lie the player reads as success. Every error surface uses
+ * `--ts-error` explicitly. If you add one, use `--ts-error`.
+ *
+ * TOKEN NAMES ARE FROZEN. They keep the `--ts-` prefix even though the
+ * brand is no longer "The Specialists" — renaming them would mean
+ * touching every `var()` in every component, and redefining them means
+ * touching one file. The prefix is historical, not semantic.
+ *
+ * CONTRAST. Every text pair below was computed, not estimated, against
+ * the shipped values (docs/REBRAND-PLAN.md §3.1). `--ts-ink-dim` is the
+ * one exception: it measures 4.07:1 on the void, so it is decorative only
+ * and must never carry small UI text.
+ *
+ * ---------------------------------------------------------------------------
+ * PROVENANCE — why the GAME is amber, and two things that were never real.
+ * ---------------------------------------------------------------------------
+ *
+ * The shell used to be sampled from the actual TS 2.0 game package, not
+ * eyeballed. Sources:
+ *   - game/gfx/shell/btns_main.bmp     menu button art
+ *   - game/gfx/shell/head_*.BMP       menu panel headers (27 tabs)
+ *   - game/gfx/shell/splash.bmp        splash background
+ *   - game/titles.txt                 intro text $color / $color2
+ *   - game/TSManual/Images/Menu1-4.jpg in-game menu screenshots
+ *
+ * The accent was TS's `iTeamColors[0]` (0x10096974):
+ *
+ *     // crates/client/src/menus/widgets.rs
+ *     pub const TEAM_COLORS: [[u8;3];5] = [[255,170,0], ...];
+ *
+ * `iTeamColors[0]` drives the HUD status bar, the scoreboard and the team
+ * colour bars, so a live session is mostly amber. That is why the game's
+ * palette is still amber and why `--ts-warn` is amber too: the two are
+ * deliberately the same colour, so the warning in the shell and the game
+ * on screen read as one system.
+ *
+ * Two claims that LOOKED right and were not verified, so they are absent:
+ *   - "MEMENTO MORI" as part of the emblem — grep over the whole tree
+ *     returned zero hits and OCR found no text. Do not reintroduce.
+ *   - A seal-ring interior motif — decoding pldecal.wad's LOGO (64x64)
+ *     yields a diagonal shard, not a ring. The reticle below is our own
+ *     design in that spirit, not a reconstruction of their art.
+ *
+ * Typography, for the record: client.dll contains the literal "Arial"
+ * exactly once, adjacent to the VGUI scheme parser. No Tahoma/Verdana/
+ * Times/Courier/Impact. HUD text uses custom bitmap fonts from fonts.wad
+ * (FONT0/1/2). The shell is ours and is free to use louder faces; the
+ * game is not restyled at all.
+ */
+
+:root {
+  /* ---- surfaces, darkest to lightest -------------------------------- */
+  --ts-void: #010a04; /* the page ground */
+  --ts-abyss: #06150a;
+  --ts-panel: #06150a; /* panels, rows */
+  --ts-panel-hi: #0a1f0e; /* the top of the panel gradient */
+  --ts-raised: #0e2a13; /* selection */
+
+  /* ---- the green family (the menu chrome used to be khaki) --------- */
+  --ts-khaki: #d8ffe2; /* ghost-white: the wordmark's first half */
+  --ts-khaki-dim: #a8e8b8;
+  --ts-khaki-deep: #6fa67c;
+  --ts-header: #9fd9ac; /* headings, small caps */
+  --ts-edge: #123a1c; /* 1px borders */
+
+  /* ---- accents ------------------------------------------------------ */
+  /* THE accent: phosphor green. Nominal, live, active. */
+  --ts-signal: #00ff41;
+  --ts-signal-hot: #7cffa6; /* lifted for hover */
+  --ts-green: #00ff41; /* deprecated alias of --ts-signal */
+  --ts-lime: #d8ffe2; /* the wordmark colour */
+  --ts-alert: #ffc44d; /* warning */
+
+  /* ---- the three-colour signal language ---------------------------- */
+  --ts-ok: #00ff41; /* nominal */
+  --ts-warn: #ffc44d; /* warning / degraded */
+  --ts-error: #ff5c5c; /* error */
+
+  /* ---- type --------------------------------------------------------- */
+  --ts-ink: #d8ffe2; /* body text */
+  --ts-ink-bright: #eafff0;
+  --ts-ink-dim: #4e7a5a; /* DECORATIVE ONLY — 4.07:1 on void, AA-large only */
+  --ts-ink-muted: #6fa67c; /* small labels that must stay readable */
+  --ts-ink-faint: #2a4a31; /* letterpress shadow */
+
+  /* ---- geometry ----------------------------------------------------- */
+  /* Square corners. The chamfer was the GoldSrc panel language; the
+     terminal language is a square edge plus a phosphor left-rule. */
+  --ts-notch: 0px;
+  --ts-edge-thin: 1px solid var(--ts-edge);
+  --ts-edge-lit: 1px solid var(--ts-khaki-dim);
+  /* The 4px phosphor rule down a panel's leading edge. */
+  --ts-rule: 4px;
+
+  /* ---- motion ------------------------------------------------------- */
+  --ts-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ts-sweep: 240ms;
+
+  /* ---- typefaces ---------------------------------------------------- */
+  /* Display: the loud, condensed poster face. */
+  --ts-font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  /* Body: a grotesque with room to breathe at small sizes. */
+  --ts-font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  /* Technical readouts: instrument-panel feel for map names and counts. */
+  --ts-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+/**
+ * The body face. Nothing set a body font-family before, so any text that
+ * did not opt into a display or mono face was rendering in the browser's
+ * default serif.
+ */
+body {
+  font-family: var(--ts-font-body);
+  background: var(--ts-void);
+  color: var(--ts-ink);
+}
+
+/**
+ * The panel. Square-cornered now — `--ts-notch` is 0, so the clip-path
+ * degenerates to a plain rectangle and every panel follows at once.
+ */
+.ts-panel {
+  position: relative;
+  background:
+    linear-gradient(180deg, var(--ts-panel-hi) 0%, var(--ts-panel) 100%);
+  border: var(--ts-edge-thin);
+  clip-path: polygon(
+    var(--ts-notch) 0,
+    100% 0,
+    100% calc(100% - var(--ts-notch)),
+    calc(100% - var(--ts-notch)) 100%,
+    0 100%,
+    0 var(--ts-notch)
+  );
+}
+
+/**
+ * The phosphor left-rule: a 4px accent bar down a panel's leading edge.
+ * The terminal equivalent of the chamfer we dropped.
+ */
+.ts-rule {
+  border-left: var(--ts-rule) solid var(--ts-signal);
+}
+
+/**
+ * Corner ticks — the crosshair/reticle motif. Four L-shaped marks at the
+ * corners of a container. Reads as a targeting overlay without pretending
+ * to be TS's logo.
+ */
+.ts-reticle::before,
+.ts-reticle::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ts-signal);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.ts-reticle::before {
+  top: 6px;
+  left: 6px;
+  border-right: none;
+  border-bottom: none;
+}
+.ts-reticle::after {
+  right: 6px;
+  bottom: 6px;
+  border-left: none;
+  border-top: none;
+}
+
+/** Scanline wash. Two gradients so it survives high-DPI without moire. */
+.ts-scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  opacity: 0.5;
+  z-index: 1;
+}
+
+/**
+ * The letterpress text treatment the TS headers use: light face, hard
+ * shadow. One pixel, and black rather than the ink colour — at two
+ * pixels against a dark ground the offset reads as a misregistered
+ * double rather than a press.
+ */
+.ts-stamp {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-family: var(--ts-font-display);
+  font-weight: 700;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.75);
+}
+
+/*
+ * THE WINDOW SCROLLBAR IS THE SHELL'S OWN.
+ *
+ * The browser's default is a light grey bar with light arrows on a
+ * light track, and on a dark terminal it reads as a hole punched in
+ * the page — the one piece of furniture on the whole shell that
+ * belongs to neither the game nor the landing page.
+ *
+ * So it is thin, and it is the shell's own edge green, and it lifts
+ * to the muted ink when the pointer is on it. The same treatment the
+ * buy menu's lists get, because they are the same design.
+ */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ts-edge) transparent;
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--ts-edge);
+  border-radius: 5px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--ts-khaki-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-panel,
+  .ts-reticle::before,
+  .ts-reticle::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
